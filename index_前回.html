@@ -1,0 +1,1193 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON EMPIRE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #080b18;
+  color: #edf0ff;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 22px 10px;
+}
+
+h1 {
+  color: #00f5ff;
+  font-size: 38px;
+  letter-spacing: 6px;
+  text-shadow: 0 0 18px #00d9ff;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #8792b8;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.panel {
+  background: #14192e;
+  border: 1px solid #303b60;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 20px #0005;
+}
+
+h2 {
+  color: #00eaff;
+  font-size: 20px;
+  margin-top: 0;
+}
+
+h3 {
+  color: #c6a5ff;
+  margin-bottom: 8px;
+}
+
+.small {
+  color: #929dbc;
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.stat {
+  font-size: 25px;
+  color: #00f5ff;
+  font-weight: bold;
+}
+
+button {
+  background: #252e50;
+  color: white;
+  border: 1px solid #52628e;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 3px;
+  cursor: pointer;
+  transition: .15s;
+}
+
+button:hover:not(:disabled) {
+  background: #43568d;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+input {
+  background: #0b1023;
+  border: 1px solid #53628f;
+  color: white;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 4px;
+}
+
+.progress {
+  height: 11px;
+  background: #080d1d;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00f5ff, #a855f7);
+  transition: width .3s;
+}
+
+.core-area {
+  text-align: center;
+  padding: 22px 10px;
+  background:
+    radial-gradient(ellipse at center, #17365b 0%, #11182f 45%, #0b1022 100%);
+  border: 1px solid #286080;
+  border-radius: 14px;
+}
+
+.core {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  cursor: pointer;
+  user-select: none;
+  background: radial-gradient(circle, #a5ffff 0%, #00b9df 25%, #154a9b 65%, #11182f 100%);
+  border: 4px solid #63eaff;
+  box-shadow:
+    0 0 20px #00d9ff,
+    0 0 55px #0077ff,
+    inset 0 0 20px #fff;
+  transition: .1s;
+}
+
+.core:active {
+  transform: scale(.91);
+  box-shadow: 0 0 10px #00d9ff;
+}
+
+.core-label {
+  color: #9cefff;
+  letter-spacing: 3px;
+}
+
+.energy {
+  font-size: 32px;
+  font-weight: bold;
+  color: #00f5ff;
+  margin: 10px;
+  overflow-wrap: anywhere;
+}
+
+.income {
+  color: #a5b2d9;
+  font-size: 14px;
+}
+
+.building {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0c1227;
+  border: 1px solid #273454;
+  padding: 13px;
+  border-radius: 10px;
+  margin: 9px 0;
+}
+
+.building-icon {
+  font-size: 28px;
+  width: 38px;
+  text-align: center;
+}
+
+.building-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.building-name {
+  font-weight: bold;
+  color: #e4eaff;
+}
+
+.building-detail {
+  font-size: 12px;
+  color: #919dbe;
+  margin-top: 4px;
+}
+
+.building button {
+  min-width: 85px;
+}
+
+.upgrade {
+  background: #0c1227;
+  padding: 13px;
+  border-radius: 10px;
+  margin: 9px 0;
+  border: 1px solid #303b60;
+}
+
+.upgrade button {
+  margin-top: 8px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0c1227;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 7px 0;
+}
+
+.todo-item span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: .5;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+
+.day {
+  background: #0c1227;
+  padding: 10px 2px;
+  border-radius: 7px;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.day:hover {
+  background: #43568d;
+}
+
+.day.selected {
+  background: #00aebe;
+  color: #001018;
+  font-weight: bold;
+}
+
+.day.today {
+  border: 1px solid #00f5ff;
+}
+
+.notice {
+  color: #c5a7ff;
+  font-size: 13px;
+  min-height: 20px;
+}
+
+footer {
+  text-align: center;
+  color: #687392;
+  padding: 25px;
+}
+
+@media(max-width: 520px) {
+  body {
+    padding: 9px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .building {
+    flex-wrap: wrap;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>NEON EMPIRE</h1>
+  <div class="subtitle">BUILD YOUR DIGITAL EMPIRE</div>
+</header>
+
+<!-- プレイヤー情報 -->
+<section class="panel">
+  <h2>PLAYER STATUS</h2>
+
+  <div class="grid">
+    <div>
+      <div class="small">LEVEL</div>
+      <div class="stat" id="level">1</div>
+      <div id="levelTitle">BEGINNER</div>
+    </div>
+
+    <div>
+      <div class="small">TOTAL XP</div>
+      <div class="stat" id="xp">0 XP</div>
+    </div>
+
+    <div>
+      <div class="small">PRESTIGE</div>
+      <div class="stat" id="prestige">0</div>
+    </div>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="xpBar"></div>
+  </div>
+
+  <div class="small" id="xpText"></div>
+</section>
+
+<!-- メインゲーム -->
+<section class="panel">
+  <h2>⚡ ENERGY CORE</h2>
+
+  <div class="core-area">
+    <div class="core-label">TOTAL ENERGY</div>
+    <div class="energy" id="energy">0</div>
+    <div class="income" id="income">毎秒 +0 エネルギー</div>
+
+    <div class="core" onclick="clickCore()">⚡</div>
+
+    <div class="small">
+      コアをクリックしてエネルギーを獲得！
+    </div>
+
+    <div class="notice" id="coreMessage"></div>
+  </div>
+</section>
+
+<!-- 施設 -->
+<section class="panel">
+  <h2>🏙️ BUILD YOUR EMPIRE</h2>
+  <p class="small">
+    施設を購入すると、自動でエネルギーを生産してくれる。
+  </p>
+
+  <div id="buildingList"></div>
+</section>
+
+<!-- アップグレード -->
+<section class="panel">
+  <h2>🔧 RESEARCH & UPGRADES</h2>
+  <p class="small">
+    研究を進めてクリック収入や自動生産を強化しよう。
+  </p>
+
+  <div id="upgradeList"></div>
+</section>
+
+<!-- 実績 -->
+<section class="panel">
+  <h2>🏆 ACHIEVEMENTS</h2>
+  <div id="achievementList"></div>
+</section>
+
+<!-- 転生 -->
+<section class="panel">
+  <h2>🌌 PRESTIGE SYSTEM</h2>
+
+  <p>
+    帝国をリセットして、永久的な生産ボーナスを獲得する。
+  </p>
+
+  <div class="grid">
+    <div>
+      <div class="small">現在の永久ボーナス</div>
+      <div class="stat" id="prestigeBonus">+0%</div>
+    </div>
+
+    <div>
+      <div class="small">転生でもらえるポイント</div>
+      <div class="stat" id="prestigeGain">0</div>
+    </div>
+  </div>
+
+  <button onclick="doPrestige()">転生する</button>
+
+  <p class="small">
+    ※転生するとエネルギー・施設・研究がリセットされる。
+    永久ボーナスとXP、ToDoは残る。
+  </p>
+
+  <div class="notice" id="prestigeMessage"></div>
+</section>
+
+<!-- ToDo -->
+<section class="panel">
+  <h2>📝 TO DO LIST</h2>
+
+  <div>
+    <input type="date" id="todoDate">
+    <input type="text" id="todoInput" placeholder="やることを入力">
+    <button onclick="addTodo()">追加</button>
+  </div>
+
+  <div id="todoList"></div>
+</section>
+
+<!-- カレンダー -->
+<section class="panel">
+  <h2>📅 CALENDAR</h2>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <button onclick="changeMonth(-1)">◀</button>
+    <h3 id="monthTitle"></h3>
+    <button onclick="changeMonth(1)">▶</button>
+  </div>
+
+  <div class="calendar" id="calendar"></div>
+</section>
+
+<footer>
+  NEON EMPIRE - BUILD YOUR OWN WORLD
+</footer>
+
+</div>
+
+<script>
+// ====================================
+// 保存データ
+// ====================================
+
+const SAVE_KEY = "neonEmpireSave";
+
+const defaultSave = {
+  energy: 0,
+  totalEarned: 0,
+  totalClicks: 0,
+  xp: 0,
+  prestige: 0,
+  buildings: [0,0,0,0,0,0],
+  upgrades: [],
+  achievements: [],
+  todos: [],
+  lastSaved: Date.now()
+};
+
+function loadSave() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+
+    if (!saved || typeof saved !== "object") {
+      return structuredClone(defaultSave);
+    }
+
+    return {
+      ...structuredClone(defaultSave),
+      ...saved,
+      buildings: Array.isArray(saved.buildings)
+        ? defaultSave.buildings.map((v,i) => Number(saved.buildings[i]) || 0)
+        : [...defaultSave.buildings],
+      upgrades: Array.isArray(saved.upgrades) ? saved.upgrades : [],
+      achievements: Array.isArray(saved.achievements) ? saved.achievements : [],
+      todos: Array.isArray(saved.todos) ? saved.todos : []
+    };
+  } catch {
+    return structuredClone(defaultSave);
+  }
+}
+
+let game = loadSave();
+let energy = Math.max(0, Number(game.energy) || 0);
+let totalEarned = Math.max(0, Number(game.totalEarned) || 0);
+let totalClicks = Math.max(0, Number(game.totalClicks) || 0);
+let xp = Math.max(0, Number(game.xp) || 0);
+let prestige = Math.max(0, Number(game.prestige) || 0);
+let buildings = game.buildings;
+let upgrades = game.upgrades;
+let achievements = game.achievements;
+let todos = game.todos;
+
+function saveGame() {
+  game = {
+    energy,
+    totalEarned,
+    totalClicks,
+    xp,
+    prestige,
+    buildings,
+    upgrades,
+    achievements,
+    todos,
+    lastSaved: Date.now()
+  };
+
+  localStorage.setItem(SAVE_KEY, JSON.stringify(game));
+}
+
+// ====================================
+// 数字表示
+// ====================================
+
+function formatNumber(number) {
+  if (!Number.isFinite(number)) return "∞";
+
+  if (number < 1000000) {
+    return Math.floor(number).toLocaleString("ja-JP");
+  }
+
+  const units = [
+    "",
+    "K",
+    "M",
+    "B",
+    "T",
+    "Qa",
+    "Qi",
+    "Sx",
+    "Sp",
+    "Oc",
+    "No",
+    "Dc"
+  ];
+
+  let value = number;
+  let unit = 0;
+
+  while (value >= 1000 && unit < units.length - 1) {
+    value /= 1000;
+    unit++;
+  }
+
+  return value.toFixed(2) + units[unit];
+}
+
+// ====================================
+// レベル・XP
+// ====================================
+
+function addXP(amount) {
+  xp += amount;
+  updateStatus();
+  saveGame();
+}
+
+function updateStatus() {
+  const level = Math.floor(xp / 100) + 1;
+  const current = xp % 100;
+
+  let title = "BEGINNER";
+
+  if (level >= 50) title = "NEON LEGEND";
+  else if (level >= 30) title = "CYBER MASTER";
+  else if (level >= 20) title = "ELITE PLAYER";
+  else if (level >= 10) title = "NEON EXPERT";
+  else if (level >= 5) title = "ADVANCED";
+  else if (level >= 3) title = "HACKER";
+
+  document.getElementById("level").textContent = level;
+  document.getElementById("xp").textContent = formatNumber(xp) + " XP";
+  document.getElementById("levelTitle").textContent = title;
+
+  document.getElementById("xpBar").style.width = current + "%";
+  document.getElementById("xpText").textContent =
+    `${current} / 100 XP（次のレベルまで ${100-current} XP）`;
+
+  document.getElementById("prestige").textContent = prestige;
+}
+
+// ====================================
+// 施設データ
+// ====================================
+
+const buildingData = [
+  {
+    name: "小型発電機",
+    icon: "🔋",
+    description: "小さなエネルギーを生産する。",
+    baseCost: 15,
+    baseIncome: 0.2
+  },
+  {
+    name: "発電所",
+    icon: "⚡",
+    description: "安定したエネルギーを供給する。",
+    baseCost: 100,
+    baseIncome: 1.5
+  },
+  {
+    name: "研究所",
+    icon: "🧪",
+    description: "高効率なエネルギー生産を研究する。",
+    baseCost: 700,
+    baseIncome: 12
+  },
+  {
+    name: "サイバー工場",
+    icon: "🏭",
+    description: "大量生産を実現する施設。",
+    baseCost: 5000,
+    baseIncome: 100
+  },
+  {
+    name: "核融合炉",
+    icon: "☢️",
+    description: "圧倒的なエネルギーを生産する。",
+    baseCost: 40000,
+    baseIncome: 900
+  },
+  {
+    name: "次元ゲート",
+    icon: "🌀",
+    description: "別次元からエネルギーを集める。",
+    baseCost: 350000,
+    baseIncome: 8500
+  }
+];
+
+function buildingCost(index) {
+  return buildingData[index].baseCost *
+    Math.pow(1.16, buildings[index]);
+}
+
+function buildingIncome(index) {
+  return buildingData[index].baseIncome *
+    buildings[index];
+}
+
+function totalIncome() {
+  let result = 0;
+
+  for (let i = 0; i < buildings.length; i++) {
+    result += buildingIncome(i);
+  }
+
+  const researchBonus = upgrades.includes("global") ? 1.5 : 1;
+  const prestigeBonus = 1 + prestige * 0.1;
+
+  return result * researchBonus * prestigeBonus;
+}
+
+// ====================================
+// クリック
+// ====================================
+
+function clickPower() {
+  let power = 1;
+
+  if (upgrades.includes("click1")) power *= 2;
+  if (upgrades.includes("click2")) power *= 3;
+  if (upgrades.includes("click3")) power *= 5;
+
+  return power * (1 + prestige * 0.1);
+}
+
+function gainEnergy(amount) {
+  energy += amount;
+  totalEarned += amount;
+}
+
+function clickCore() {
+  const amount = clickPower();
+
+  gainEnergy(amount);
+  totalClicks++;
+
+  if (totalClicks % 100 === 0) {
+    document.getElementById("coreMessage").textContent =
+      "クリック100回達成！";
+  }
+
+  updateGame();
+}
+
+// ====================================
+// 施設購入
+// ====================================
+
+function buyBuilding(index) {
+  const cost = buildingCost(index);
+
+  if (energy < cost) return;
+
+  energy -= cost;
+  buildings[index]++;
+
+  updateGame();
+  saveGame();
+}
+
+// ====================================
+// アップグレード
+// ====================================
+
+const upgradeData = [
+  {
+    id: "click1",
+    name: "強化コア",
+    description: "クリック収入が2倍になる。",
+    cost: 100,
+    icon: "💠"
+  },
+  {
+    id: "click2",
+    name: "高出力コア",
+    description: "クリック収入が3倍になる。",
+    cost: 1500,
+    icon: "🔷"
+  },
+  {
+    id: "click3",
+    name: "究極コア",
+    description: "クリック収入が5倍になる。",
+    cost: 20000,
+    icon: "💎"
+  },
+  {
+    id: "global",
+    name: "生産効率研究",
+    description: "すべての施設の生産量が1.5倍になる。",
+    cost: 10000,
+    icon: "🧬"
+  }
+];
+
+function buyUpgrade(id) {
+  const upgrade = upgradeData.find(u => u.id === id);
+
+  if (!upgrade || upgrades.includes(id)) return;
+  if (energy < upgrade.cost) return;
+
+  energy -= upgrade.cost;
+  upgrades.push(id);
+
+  updateGame();
+  saveGame();
+}
+
+// ====================================
+// 施設・研究の表示
+// ====================================
+
+function renderBuildings() {
+  const area = document.getElementById("buildingList");
+  area.innerHTML = "";
+
+  buildingData.forEach((building, index) => {
+    const cost = buildingCost(index);
+    const owned = buildings[index];
+    const income = buildingIncome(index);
+
+    const div = document.createElement("div");
+    div.className = "building";
+
+    const icon = document.createElement("div");
+    icon.className = "building-icon";
+    icon.textContent = building.icon;
+
+    const info = document.createElement("div");
+    info.className = "building-info";
+
+    const name = document.createElement("div");
+    name.className = "building-name";
+    name.textContent = building.name + " × " + owned;
+
+    const detail = document.createElement("div");
+    detail.className = "building-detail";
+    detail.textContent =
+      `${building.description} 生産量：${formatNumber(income)}/秒`;
+
+    info.append(name, detail);
+
+    const button = document.createElement("button");
+    button.textContent = formatNumber(cost) + " ⚡";
+    button.disabled = energy < cost;
+    button.onclick = () => buyBuilding(index);
+
+    div.append(icon, info, button);
+    area.appendChild(div);
+  });
+}
+
+function renderUpgrades() {
+  const area = document.getElementById("upgradeList");
+  area.innerHTML = "";
+
+  upgradeData.forEach(upgrade => {
+    const bought = upgrades.includes(upgrade.id);
+
+    const div = document.createElement("div");
+    div.className = "upgrade";
+
+    const name = document.createElement("strong");
+    name.textContent = upgrade.icon + " " + upgrade.name;
+
+    const description = document.createElement("div");
+    description.className = "small";
+    description.textContent = upgrade.description;
+
+    const button = document.createElement("button");
+
+    if (bought) {
+      button.textContent = "購入済み";
+      button.disabled = true;
+    } else {
+      button.textContent = "購入 " + formatNumber(upgrade.cost) + " ⚡";
+      button.disabled = energy < upgrade.cost;
+      button.onclick = () => buyUpgrade(upgrade.id);
+    }
+
+    div.append(name, description, document.createElement("br"), button);
+    area.appendChild(div);
+  });
+}
+
+// ====================================
+// 実績
+// ====================================
+
+const achievementData = [
+  {
+    id: "firstClick",
+    name: "最初の一歩",
+    description: "コアを1回クリックする。",
+    check: () => totalClicks >= 1,
+    reward: 10
+  },
+  {
+    id: "hundredClicks",
+    name: "クリックマスター",
+    description: "コアを100回クリックする。",
+    check: () => totalClicks >= 100,
+    reward: 30
+  },
+  {
+    id: "firstBuilding",
+    name: "帝国の始まり",
+    description: "施設を1つ購入する。",
+    check: () => buildings.some(v => v >= 1),
+    reward: 20
+  },
+  {
+    id: "tenBuildings",
+    name: "都市開発",
+    description: "施設を合計10個所有する。",
+    check: () => buildings.reduce((a,b) => a+b, 0) >= 10,
+    reward: 50
+  },
+  {
+    id: "million",
+    name: "エネルギー富豪",
+    description: "累計100万エネルギーを獲得する。",
+    check: () => totalEarned >= 1000000,
+    reward: 100
+  },
+  {
+    id: "research",
+    name: "科学の進歩",
+    description: "研究を1つ購入する。",
+    check: () => upgrades.length >= 1,
+    reward: 30
+  }
+];
+
+function checkAchievements() {
+  achievementData.forEach(item => {
+    if (!achievements.includes(item.id) && item.check()) {
+      achievements.push(item.id);
+      xp += item.reward;
+      document.getElementById("coreMessage").textContent =
+        "🏆 実績解除！ " + item.name;
+    }
+  });
+}
+
+function renderAchievements() {
+  const area = document.getElementById("achievementList");
+  area.innerHTML = "";
+
+  achievementData.forEach(item => {
+    const done = achievements.includes(item.id);
+
+    const div = document.createElement("div");
+    div.className = "upgrade";
+
+    const name = document.createElement("strong");
+    name.textContent = (done ? "🏆 " : "🔒 ") + item.name;
+
+    const desc = document.createElement("div");
+    desc.className = "small";
+    desc.textContent =
+      item.description + " 報酬：" + item.reward + " XP";
+
+    div.append(name, desc);
+    area.appendChild(div);
+  });
+}
+
+// ====================================
+// 転生
+// ====================================
+
+function prestigeGain() {
+  return Math.floor(Math.sqrt(totalEarned / 1000000));
+}
+
+function doPrestige() {
+  const gain = prestigeGain();
+
+  if (gain < 1) {
+    document.getElementById("prestigeMessage").textContent =
+      "累計100万エネルギー以上で転生できるよ。";
+    return;
+  }
+
+  const accepted = confirm(
+    `${gain}ポイントを獲得して転生する？\n施設・エネルギー・研究はリセットされるよ。`
+  );
+
+  if (!accepted) return;
+
+  prestige += gain;
+  energy = 0;
+  totalEarned = 0;
+  totalClicks = 0;
+  buildings = [0,0,0,0,0,0];
+  upgrades = [];
+  achievements = [];
+
+  document.getElementById("prestigeMessage").textContent =
+    "転生成功！永久ボーナスが増えた！";
+
+  updateGame();
+  saveGame();
+}
+
+// ====================================
+// ゲーム画面更新
+// ====================================
+
+function updateGame() {
+  document.getElementById("energy").textContent =
+    formatNumber(energy);
+
+  document.getElementById("income").textContent =
+    `毎秒 +${formatNumber(totalIncome())} エネルギー`;
+
+  document.getElementById("prestigeBonus").textContent =
+    "+" + prestige * 10 + "%";
+
+  document.getElementById("prestigeGain").textContent =
+    formatNumber(prestigeGain());
+
+  updateStatus();
+  renderBuildings();
+  renderUpgrades();
+  renderAchievements();
+  checkAchievements();
+}
+
+// ====================================
+// 放置収入
+// ====================================
+
+let lastTick = Date.now();
+
+function gameTick() {
+  const now = Date.now();
+  const elapsed = Math.min((now - lastTick) / 1000, 10);
+  lastTick = now;
+
+  if (elapsed > 0) {
+    gainEnergy(totalIncome() * elapsed);
+    updateGame();
+  }
+
+  saveGame();
+}
+
+function applyOfflineIncome() {
+  const last = Number(game.lastSaved) || Date.now();
+  const elapsed = Math.max(0, Math.min((Date.now() - last) / 1000, 8 * 60 * 60));
+
+  if (elapsed >= 5) {
+    const earned = totalIncome() * elapsed;
+
+    if (earned > 0) {
+      gainEnergy(earned);
+
+      alert(
+        `おかえり！\n放置時間：約${Math.floor(elapsed / 60)}分\n獲得エネルギー：${formatNumber(earned)}`
+      );
+    }
+  }
+}
+
+// ====================================
+// ToDo
+// ====================================
+
+const today = new Date();
+let selectedDate = dateString(today);
+let calendarDate = new Date(today.getFullYear(), today.getMonth(), 1);
+
+document.getElementById("todoDate").value = selectedDate;
+
+function dateString(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth()+1).padStart(2,"0");
+  const d = String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+
+function addTodo() {
+  const input = document.getElementById("todoInput");
+  const date = document.getElementById("todoDate").value;
+
+  if (!input.value.trim() || !date) return;
+
+  todos.push({
+    id: Date.now() + Math.random(),
+    text: input.value.trim(),
+    date,
+    done: false,
+    xpClaimed: false
+  });
+
+  input.value = "";
+  selectedDate = date;
+
+  renderTodos();
+  renderCalendar();
+  saveGame();
+}
+
+function toggleTodo(id) {
+  const todo = todos.find(t => t.id === id);
+  if (!todo) return;
+
+  todo.done = !todo.done;
+
+  if (todo.done && !todo.xpClaimed) {
+    todo.xpClaimed = true;
+    xp += 10;
+  }
+
+  renderTodos();
+  updateStatus();
+  saveGame();
+}
+
+function deleteTodo(id) {
+  todos = todos.filter(t => t.id !== id);
+  renderTodos();
+  renderCalendar();
+  saveGame();
+}
+
+function renderTodos() {
+  const list = document.getElementById("todoList");
+  list.innerHTML = "";
+
+  const filtered = todos.filter(t => t.date === selectedDate);
+
+  if (filtered.length === 0) {
+    list.textContent = "この日のToDoはまだないよ！";
+    return;
+  }
+
+  filtered.forEach(todo => {
+    const div = document.createElement("div");
+    div.className = "todo-item";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = todo.done;
+    checkbox.onchange = () => toggleTodo(todo.id);
+
+    const span = document.createElement("span");
+    span.textContent = todo.text;
+    if (todo.done) span.className = "done";
+
+    const del = document.createElement("button");
+    del.textContent = "削除";
+    del.onclick = () => deleteTodo(todo.id);
+
+    div.append(checkbox, span, del);
+    list.appendChild(div);
+  });
+}
+
+// ====================================
+// カレンダー
+// ====================================
+
+function changeMonth(amount) {
+  calendarDate.setMonth(calendarDate.getMonth() + amount);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+
+  document.getElementById("monthTitle").textContent =
+    `${year}年 ${month+1}月`;
+
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  ["日","月","火","水","木","金","土"].forEach(day => {
+    const div = document.createElement("div");
+    div.textContent = day;
+    div.className = "small";
+    calendar.appendChild(div);
+  });
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const lastDate = new Date(year, month+1, 0).getDate();
+
+  for (let i = 0; i < firstDay; i++) {
+    calendar.appendChild(document.createElement("div"));
+  }
+
+  for (let day = 1; day <= lastDate; day++) {
+    const date = dateString(new Date(year, month, day));
+    const div = document.createElement("div");
+
+    div.className = "day";
+    div.textContent = day;
+
+    if (date === selectedDate) div.classList.add("selected");
+    if (date === dateString(today)) div.classList.add("today");
+
+    if (todos.some(t => t.date === date)) {
+      div.style.borderBottom = "3px solid #c6a5ff";
+    }
+
+    div.onclick = () => {
+      selectedDate = date;
+      document.getElementById("todoDate").value = date;
+      renderCalendar();
+      renderTodos();
+    };
+
+    calendar.appendChild(div);
+  }
+}
+
+// ====================================
+// 初期化
+// ====================================
+
+applyOfflineIncome();
+
+updateGame();
+renderTodos();
+renderCalendar();
+
+lastTick = Date.now();
+
+setInterval(gameTick, 1000);
+
+window.addEventListener("beforeunload", saveGame);
+
+</script>
+</body>
+</html>
